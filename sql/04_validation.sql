@@ -1,10 +1,9 @@
--- Row counts
+
 SELECT 'orders' table_name, COUNT(*) row_count FROM raw.orders
 UNION ALL SELECT 'items', COUNT(*) FROM raw.order_items
 UNION ALL SELECT 'payments', COUNT(*) FROM raw.order_payments
 UNION ALL SELECT 'reviews', COUNT(*) FROM raw.order_reviews;
 
--- Duplicate natural keys (run BEFORE 02_constraints_indexes.sql; all should return 0 rows)
 SELECT order_id, order_item_id, COUNT(*) FROM raw.order_items GROUP BY 1,2 HAVING COUNT(*)>1;
 SELECT order_id, COUNT(*) FROM raw.orders GROUP BY 1 HAVING COUNT(*)>1;
 SELECT customer_id, COUNT(*) FROM raw.customers GROUP BY 1 HAVING COUNT(*)>1;

@@ -1,5 +1,4 @@
--- Analysis window and eligibility match config/targets.json:
---   complete months 2017-01 .. 2018-08; statuses delivered/shipped/invoiced/processing/approved.
+
 CREATE OR REPLACE VIEW mart.v_eligible_orders AS
 SELECT o.* FROM raw.orders o
 WHERE o.order_status IN ('delivered','shipped','invoiced','processing','approved')

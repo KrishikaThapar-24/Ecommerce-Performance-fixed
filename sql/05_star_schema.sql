@@ -1,4 +1,4 @@
--- Dimensional serving layer. Run after raw CSV import.
+
 CREATE SCHEMA IF NOT EXISTS dw;
 CREATE OR REPLACE VIEW dw.dim_customer AS
 SELECT customer_id, customer_unique_id, customer_zip_code_prefix, customer_city, customer_state FROM raw.customers;
