@@ -1,0 +1,23 @@
+{
+  "name": "Olist Executive Performance",
+  "dataColors": [
+    "#2563EB",
+    "#0F172A",
+    "#60A5FA",
+    "#0F766E",
+    "#D97706",
+    "#64748B",
+    "#93C5FD",
+    "#B91C1C"
+  ],
+  "background": "#F4F6FA",
+  "foreground": "#172033",
+  "tableAccent": "#2563EB",
+  "good": "#15803D",
+  "neutral": "#D97706",
+  "bad": "#B91C1C",
+  "maximum": "#1E3A8A",
+  "center": "#93C5FD",
+  "minimum": "#EFF6FF",
+  "null": "#E2E8F0"
+}

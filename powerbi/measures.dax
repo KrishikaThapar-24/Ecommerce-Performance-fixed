@@ -1,9 +1,27 @@
+-- Olist Executive Performance | Power BI measures
 GMS (BRL) = SUM('gold_monthly_kpis'[gms_brl])
 Orders = SUM('gold_monthly_kpis'[orders])
 AOV (BRL) = DIVIDE([GMS (BRL)], [Orders])
 Late Delivery Rate = DIVIDE(SUM('gold_monthly_kpis'[late_orders]), SUM('gold_monthly_kpis'[delivered_orders]))
 Average Review Score = AVERAGE('gold_monthly_kpis'[review_score])
-GMS MoM % = VAR prev = CALCULATE([GMS (BRL)], DATEADD('Date'[Date], -1, MONTH)) RETURN DIVIDE([GMS (BRL)] - prev, prev)
+GMS MoM % =
+VAR PreviousMonth = CALCULATE([GMS (BRL)], DATEADD('Date'[Date], -1, MONTH))
+RETURN DIVIDE([GMS (BRL)] - PreviousMonth, PreviousMonth)
+
+Region GMS (BRL) = SUM('gold_region_monthly_kpis'[gms_brl])
+Category GMS (BRL) = SUM('gold_category_monthly_kpis'[gms_brl])
+
+Review On-Time =
+CALCULATE(AVERAGE('gold_delivery_vs_reviews'[avg_review_score]),
+    'gold_delivery_vs_reviews'[delivery_bucket] = "On time / early")
+Review 8+ Days Late =
+CALCULATE(AVERAGE('gold_delivery_vs_reviews'[avg_review_score]),
+    'gold_delivery_vs_reviews'[delivery_bucket] = "8+ days late")
+Review Drop = [Review On-Time] - [Review 8+ Days Late]
+Review 1-2 Star Share 8+ Days Late =
+CALCULATE(MAX('gold_delivery_vs_reviews'[pct_1_2_star]),
+    'gold_delivery_vs_reviews'[delivery_bucket] = "8+ days late")
+
 Seller Count = DISTINCTCOUNT('gold_seller_scorecard'[seller_id])
 Avg Monthly Seller GMS = AVERAGE('gold_seller_scorecard'[avg_monthly_gms_brl])
 Seller Target (monthly) = AVERAGE('gold_seller_scorecard'[target_monthly_gms_brl])
@@ -12,6 +30,12 @@ Green Sellers = CALCULATE([Seller Count], 'gold_seller_scorecard'[rag_status] = 
 Amber Sellers = CALCULATE([Seller Count], 'gold_seller_scorecard'[rag_status] = "AMBER")
 Red Sellers = CALCULATE([Seller Count], 'gold_seller_scorecard'[rag_status] = "RED")
 Seller RAG = SELECTEDVALUE('gold_seller_scorecard'[rag_status], "Multiple")
-Forecast GMS (BRL) = CALCULATE(SUM('monthly_gms_forecast'[forecast_gms_brl]), 'monthly_gms_forecast'[category] = "TOTAL")
-Backtest WAPE % = MINX('forecast_backtest_summary', 'forecast_backtest_summary'[WAPE_pct])
-Checks Failed = COUNTROWS(FILTER('data_quality_report', 'data_quality_report'[status] = "FAIL"))
+
+Forecast GMS (BRL) =
+CALCULATE(SUM('monthly_gms_forecast'[forecast_gms_brl]),
+    'monthly_gms_forecast'[category] = "TOTAL")
+Next 3M Forecast (BRL) = [Forecast GMS (BRL)]
+Best Backtest WAPE % = MIN('forecast_backtest_summary'[WAPE_pct])
+Checks Failed =
+COUNTROWS(FILTER('data_quality_report', 'data_quality_report'[status] = "FAIL"))
+Health Status = IF([Checks Failed] = 0, "ALL CHECKS PASS", "REVIEW REQUIRED")
