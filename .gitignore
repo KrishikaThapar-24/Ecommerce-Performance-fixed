@@ -1,0 +1,11 @@
+# Source data and generated outputs are not committed
+data/raw/*
+!data/raw/.gitkeep
+outputs/*
+!outputs/.gitkeep
+!outputs/screenshots/
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+*.pbix
